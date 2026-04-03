@@ -1,0 +1,17 @@
+{
+  "name": "outspark-clone",
+  "version": "1.0.0",
+  "description": "OutSpark - Resume & LinkedIn服务平台 Clone",
+  "scripts": {
+    "dev:web": "cd web && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:mobile": "cd mobile && npx expo start",
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:backend\"",
+    "build:web": "cd web && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "build:mobile": "cd mobile && npx expo export"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
