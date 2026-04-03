@@ -1,8 +1,11 @@
 export interface User {
-  id: string;
+  _id: string;
   email: string;
   name: string;
   phone?: string;
+  avatar?: string;
+  isSocialLogin?: boolean;
+  createdAt?: string;
 }
 
 export interface Product {
@@ -15,6 +18,7 @@ export interface Product {
   features: string[];
   imageUrl?: string;
   isActive: boolean;
+  createdAt?: string;
 }
 
 export interface Blog {
@@ -25,7 +29,21 @@ export interface Blog {
   excerpt: string;
   author: string;
   imageUrl?: string;
+  category?: string;
+  isPublished?: boolean;
   createdAt: string;
+  updatedAt?: string;
+}
+
+export interface Testimonial {
+  _id: string;
+  name: string;
+  text: string;
+  product?: string;
+  rating?: number;
+  avatar?: string;
+  isActive?: boolean;
+  createdAt?: string;
 }
 
 export interface ContactForm {
@@ -34,4 +52,14 @@ export interface ContactForm {
   phone?: string;
   subject: string;
   message: string;
+}
+
+export interface AuthResponse {
+  success: boolean;
+  token: string;
+  user: {
+    id: string;
+    email: string;
+    name: string;
+  };
 }

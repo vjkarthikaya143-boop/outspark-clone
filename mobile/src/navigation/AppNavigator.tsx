@@ -7,6 +7,9 @@ import { View, Text, StyleSheet } from 'react-native';
 import HomeScreen from '../screens/HomeScreen';
 import ProductsScreen from '../screens/ProductsScreen';
 import ContactScreen from '../screens/ContactScreen';
+import LoginScreen from '../screens/LoginScreen';
+import BlogScreen from '../screens/BlogScreen';
+import ProductDetailScreen from '../screens/ProductDetailScreen';
 import { COLORS } from '../constants';
 
 const Stack = createNativeStackNavigator();
@@ -16,11 +19,12 @@ function TabIcon({ name, focused }: { name: string; focused: boolean }) {
   const icons: Record<string, string> = {
     Home: '🏠',
     Products: '📄',
+    Blog: '📝',
     Contact: '📞',
   };
   return (
     <View style={styles.tabIcon}>
-      <Text style={[styles.icon, focused && styles.iconFocused]}>{icons[name]}</Text>
+      <Text style={[styles.icon, focused && styles.iconFocused]}>{icons[name] || '📌'}</Text>
     </View>
   );
 }
@@ -29,6 +33,48 @@ function HomeStack() {
   return (
     <Stack.Navigator>
       <Stack.Screen name="HomeMain" component={HomeScreen} options={{ headerShown: false }} />
+      <Stack.Screen 
+        name="Login" 
+        component={LoginScreen} 
+        options={{ 
+          headerShown: true,
+          title: 'Login',
+          headerStyle: { backgroundColor: COLORS.primary },
+          headerTintColor: '#fff',
+        }} 
+      />
+      <Stack.Screen 
+        name="ProductDetail" 
+        component={ProductDetailScreen} 
+        options={{ 
+          headerShown: true,
+          title: 'Product Details',
+          headerStyle: { backgroundColor: COLORS.primary },
+          headerTintColor: '#fff',
+        }} 
+      />
+    </Stack.Navigator>
+  );
+}
+
+function ProductsStack() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen 
+        name="ProductsMain" 
+        component={ProductsScreen} 
+        options={{ headerShown: false }} 
+      />
+      <Stack.Screen 
+        name="ProductDetail" 
+        component={ProductDetailScreen} 
+        options={{ 
+          headerShown: true,
+          title: 'Product Details',
+          headerStyle: { backgroundColor: COLORS.primary },
+          headerTintColor: '#fff',
+        }} 
+      />
     </Stack.Navigator>
   );
 }
@@ -47,7 +93,8 @@ export default function AppNavigator() {
         })}
       >
         <Tab.Screen name="Home" component={HomeStack} />
-        <Tab.Screen name="Products" component={ProductsScreen} />
+        <Tab.Screen name="Products" component={ProductsStack} />
+        <Tab.Screen name="Blog" component={BlogScreen} />
         <Tab.Screen name="Contact" component={ContactScreen} />
       </Tab.Navigator>
     </NavigationContainer>

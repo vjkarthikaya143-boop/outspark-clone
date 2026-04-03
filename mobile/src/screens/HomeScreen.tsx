@@ -1,13 +1,11 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Image, Dimensions } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS, PRODUCTS, TESTIMONIALS } from '../constants';
+import { COLORS, PRODUCTS, TESTIMONIALS, TRUSTED_BY, CAREER_STAGES } from '../constants';
 
 type Props = {
   navigation: NativeStackNavigationProp<any>;
 };
-
-const { width } = Dimensions.get('window');
 
 export default function HomeScreen({ navigation }: Props) {
   return (
@@ -16,7 +14,10 @@ export default function HomeScreen({ navigation }: Props) {
         <Text style={styles.heroTitle}>Power of AI in your resume</Text>
         <Text style={styles.heroSubtitle}>10x your shortlisting chances with AI Powered customized Resumes</Text>
         <Text style={styles.heroDesc}>Our AI knows what employers look for in candidates across 150 roles. Get your own customized AI powered resume.</Text>
-        <TouchableOpacity style={styles.ctaButton}>
+        <TouchableOpacity 
+          style={styles.ctaButton}
+          onPress={() => navigation.navigate('Login')}
+        >
           <Text style={styles.ctaText}>Make my resume</Text>
         </TouchableOpacity>
       </View>
@@ -24,7 +25,7 @@ export default function HomeScreen({ navigation }: Props) {
       <View style={styles.stats}>
         <View style={styles.statItem}>
           <Text style={styles.statNumber}>15K+</Text>
-          <Text style={styles.statLabel}>LinkedIn profiles processed</Text>
+          <Text style={styles.statLabel}>LinkedIn profiles</Text>
         </View>
         <View style={styles.statItem}>
           <Text style={styles.statNumber}>100K+</Text>
@@ -45,7 +46,11 @@ export default function HomeScreen({ navigation }: Props) {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Our Products</Text>
         {PRODUCTS.map((product) => (
-          <TouchableOpacity key={product.id} style={styles.productCard}>
+          <TouchableOpacity 
+            key={product.id} 
+            style={styles.productCard}
+            onPress={() => navigation.navigate('ProductDetail', { productId: product.id })}
+          >
             <Text style={styles.productTitle}>{product.title}</Text>
             <Text style={styles.productDesc}>{product.description}</Text>
             <View style={styles.priceRow}>
@@ -54,7 +59,10 @@ export default function HomeScreen({ navigation }: Props) {
                 <Text style={styles.originalPrice}>₹{product.originalPrice}</Text>
               )}
             </View>
-            <TouchableOpacity style={styles.productButton}>
+            <TouchableOpacity 
+              style={styles.productButton}
+              onPress={() => navigation.navigate('ProductDetail', { productId: product.id })}
+            >
               <Text style={styles.productButtonText}>Get Started</Text>
             </TouchableOpacity>
           </TouchableOpacity>
@@ -63,20 +71,67 @@ export default function HomeScreen({ navigation }: Props) {
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Why Choose OutSpark</Text>
-        <View style={styles.featuresList}>
-          <Text style={styles.featureItem}>✓ Tailored to your career goals</Text>
-          <Text style={styles.featureItem}>✓ Driven by experts and powered by AI</Text>
-          <Text style={styles.featureItem}>✓ Industry-specific and ATS-friendly templates</Text>
-          <Text style={styles.featureItem}>✓ Proven to help 100K+ land better jobs faster</Text>
+        <View style={styles.featuresGrid}>
+          <View style={styles.featureCard}>
+            <Text style={styles.featureEmoji}>🎯</Text>
+            <Text style={styles.featureTitle}>Tailored</Text>
+            <Text style={styles.featureDesc}>to your career goals</Text>
+          </View>
+          <View style={styles.featureCard}>
+            <Text style={styles.featureEmoji}>🤖</Text>
+            <Text style={styles.featureTitle}>AI Powered</Text>
+            <Text style={styles.featureDesc}>driven by experts</Text>
+          </View>
+          <View style={styles.featureCard}>
+            <Text style={styles.featureEmoji}>📋</Text>
+            <Text style={styles.featureTitle}>ATS Friendly</Text>
+            <Text style={styles.featureDesc}>industry templates</Text>
+          </View>
+          <View style={styles.featureCard}>
+            <Text style={styles.featureEmoji}>✅</Text>
+            <Text style={styles.featureTitle}>Proven Results</Text>
+            <Text style={styles.featureDesc}>100K+ success stories</Text>
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Wherever You Are in Your Career</Text>
+        <View style={styles.careerStages}>
+          {CAREER_STAGES.map((stage, index) => (
+            <View key={index} style={styles.careerCard}>
+              <Text style={styles.careerNumber}>0{index + 1}</Text>
+              <Text style={styles.careerTitle}>{stage.title}</Text>
+              <Text style={styles.careerSubtitle}>{stage.subtitle}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.trustedSection}>
+        <Text style={styles.trustedTitle}>Trusted by Professionals who've worked at</Text>
+        <View style={styles.trustedLogos}>
+          {TRUSTED_BY.slice(0, 8).map((company, index) => (
+            <Text key={index} style={styles.trustedLogo}>{company}</Text>
+          ))}
         </View>
       </View>
 
       <View style={styles.footer}>
         <Text style={styles.footerText}>Your Dream Job Starts with the Right Resume & LinkedIn Profile</Text>
-        <TouchableOpacity style={styles.ctaButton}>
+        <TouchableOpacity 
+          style={styles.ctaButton}
+          onPress={() => navigation.navigate('Login')}
+        >
           <Text style={styles.ctaText}>Make my resume</Text>
         </TouchableOpacity>
-        <Text style={styles.copyright}>© 2025 OutSpark</Text>
+        <View style={styles.footerLinks}>
+          <TouchableOpacity><Text style={styles.footerLink}>About</Text></TouchableOpacity>
+          <TouchableOpacity><Text style={styles.footerLink}>Blog</Text></TouchableOpacity>
+          <TouchableOpacity><Text style={styles.footerLink}>Privacy</Text></TouchableOpacity>
+          <TouchableOpacity><Text style={styles.footerLink}>Terms</Text></TouchableOpacity>
+        </View>
+        <Text style={styles.copyright}>© 2025 OutSpark. All rights reserved.</Text>
       </View>
     </ScrollView>
   );
@@ -90,6 +145,7 @@ const styles = StyleSheet.create({
   hero: {
     backgroundColor: COLORS.primary,
     padding: 30,
+    paddingTop: 60,
     alignItems: 'center',
   },
   heroTitle: {
@@ -216,15 +272,84 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontWeight: '600',
   },
-  featuresList: {
-    backgroundColor: '#F8F9FA',
-    padding: 20,
-    borderRadius: 10,
+  featuresGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
   },
-  featureItem: {
-    fontSize: 16,
+  featureCard: {
+    width: '48%',
+    backgroundColor: COLORS.lightGray,
+    padding: 15,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  featureEmoji: {
+    fontSize: 32,
+    marginBottom: 8,
+  },
+  featureTitle: {
+    fontSize: 14,
+    fontWeight: '600',
     color: COLORS.text,
-    marginBottom: 12,
+  },
+  featureDesc: {
+    fontSize: 12,
+    color: COLORS.lightText,
+    marginTop: 4,
+    textAlign: 'center',
+  },
+  careerStages: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  careerCard: {
+    width: '30%',
+    backgroundColor: COLORS.lightGray,
+    padding: 15,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  careerNumber: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  careerTitle: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: COLORS.text,
+    marginTop: 5,
+    textAlign: 'center',
+  },
+  careerSubtitle: {
+    fontSize: 10,
+    color: COLORS.lightText,
+    marginTop: 2,
+    textAlign: 'center',
+  },
+  trustedSection: {
+    padding: 20,
+    backgroundColor: COLORS.lightGray,
+  },
+  trustedTitle: {
+    fontSize: 14,
+    color: COLORS.lightText,
+    textAlign: 'center',
+    marginBottom: 15,
+  },
+  trustedLogos: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+  },
+  trustedLogo: {
+    fontSize: 12,
+    color: '#999',
+    fontWeight: '500',
+    marginHorizontal: 10,
+    marginVertical: 5,
   },
   footer: {
     padding: 30,
@@ -237,9 +362,19 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 20,
   },
+  footerLinks: {
+    flexDirection: 'row',
+    marginTop: 20,
+    marginBottom: 20,
+  },
+  footerLink: {
+    color: '#fff',
+    marginHorizontal: 10,
+    opacity: 0.8,
+  },
   copyright: {
     color: '#fff',
-    marginTop: 30,
-    opacity: 0.7,
+    opacity: 0.6,
+    fontSize: 12,
   },
 });

@@ -9,9 +9,11 @@ export const COLORS = {
   lightText: '#6C757D',
   success: '#28A745',
   error: '#DC3545',
+  warning: '#FFC107',
   white: '#FFFFFF',
   lightGray: '#F8F9FA',
   gray: '#E9ECEF',
+  darkGray: '#343A40',
 };
 
 export const PRODUCTS = [
@@ -21,27 +23,29 @@ export const PRODUCTS = [
     description: 'Our professionals rewrite resumes that recruiters / HR love.',
     price: 8999,
     originalPrice: 6000,
-    category: 'resume' as const,
+    category: 'resume',
     features: [
       'Professional resume rewrite by experts',
       'ATS-optimized formatting',
       'Industry-specific keywords',
-      ' Unlimited revisions',
-      ' 24-hour delivery',
+      'Unlimited revisions',
+      '24-hour delivery',
     ],
+    link: '/expert-resume-maker',
   },
   {
     id: '2',
     title: 'AI Resume Enhancer',
     description: 'Give your current resume an AI-powered makeover to clear ATS shortlisting.',
     price: 2999,
-    category: 'resume' as const,
+    category: 'resume',
     features: [
       'AI-powered formatting',
       'Keyword optimization',
       'ATS compatibility check',
       'Multiple format options',
     ],
+    link: '/ai-resume-enhancer',
   },
   {
     id: '3',
@@ -49,7 +53,7 @@ export const PRODUCTS = [
     description: 'We rewrite your full LinkedIn profile to help you get found & boost your career growth.',
     price: 9999,
     originalPrice: 8999,
-    category: 'linkedin' as const,
+    category: 'linkedin',
     features: [
       'Complete profile rewrite',
       'Headline optimization',
@@ -57,13 +61,14 @@ export const PRODUCTS = [
       'Experience highlighting',
       'Skills & endorsements strategy',
     ],
+    link: '/profile-makeover-linkedin',
   },
   {
     id: '4',
     title: 'Post Buddy for LinkedIn',
     description: 'Your personal LinkedIn assistant - tells you what to post, when to post, & how to grow.',
     price: 4999,
-    category: 'linkedin' as const,
+    category: 'linkedin',
     features: [
       'Daily post ideas',
       'Content calendar',
@@ -71,6 +76,7 @@ export const PRODUCTS = [
       'Engagement tips',
       'Growth analytics',
     ],
+    link: '/linkedin-post-buddy',
   },
 ];
 
@@ -99,5 +105,29 @@ export const TESTIMONIALS = [
     id: '5',
     name: 'Madhav Zaveri',
     text: 'They really understood my career goals and shaped the resume accordingly. It felt personal.',
+  },
+];
+
+export const TRUSTED_BY = [
+  'Times Internet', 'HCL', 'Adobe', 'Naukri', 'TCS', 'Microsoft', 'Flipkart',
+  'Genpact', 'ISRO', 'Dabur', 'Adani', 'Paytm', 'Airtel', 'Walmart',
+  'Amazon', 'IBM', 'Google', 'Sony', 'Bosch', 'Facebook',
+];
+
+export const CAREER_STAGES = [
+  {
+    title: 'Early Career',
+    subtitle: 'Entry-Level Professionals',
+    products: ['AI Resume Enhancer', 'Expert Resume Makeover', 'LinkedIn Profile Review'],
+  },
+  {
+    title: 'Mid-Level Career',
+    subtitle: 'Growth-Oriented Professionals',
+    products: ['AI Resume Enhancer', 'Expert Resume Makeover', 'LinkedIn Makeover'],
+  },
+  {
+    title: 'Senior-Level Career',
+    subtitle: 'Leadership',
+    products: ['Expert Resume Makeover', 'LinkedIn Makeover', 'Post Buddy'],
   },
 ];
